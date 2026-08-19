@@ -1,7 +1,7 @@
 "use client"
 import { motion, useScroll, useMotionValueEvent } from "motion/react"
 import { useState } from "react"
-
+import Image from "next/image"
 
 import Link from "next/link"
 
@@ -20,7 +20,7 @@ export default function Header() {
     })
 
     return (
-        <motion.header className=" flex flex-row items-center justify-around fixed top-0 left-0 right-0 z-50 border-b border-gray-500  shadow-sm  " 
+        <motion.header className=" flex flex-row items-center justify-between fixed top-0 left-0 right-0 z-50 border-b border-gray-500  shadow-sm  bg-transparent  px-15 backdrop-blur-3xl " 
         animate={{
                     y: hidden ? -140 : 0,
                     opacity: hidden ? 0 : 1,
@@ -28,7 +28,7 @@ export default function Header() {
                 transition={{ duration: 0.3, ease: "easeInOut" }}
         
         >
-           Burger Land {/*this is the logo*/}
+          <Image src="/restaurant-logo.png" alt="logo" width={100} height={100}/>
            <div className="flex flex-row items-center justify-around gap-10 text-white">
           <Link href={"/"}>Home</Link>
           <Link href={"/menu"}>Menu</Link>

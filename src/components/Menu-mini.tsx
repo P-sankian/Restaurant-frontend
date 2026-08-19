@@ -6,6 +6,7 @@ import {
 } from "@/components/ui/draggable-card";
 import { TextAnimate } from "./ui/text-animate"
 import Image from "next/image";
+import Link from "next/link";
 
 const items = [
   {
@@ -80,9 +81,9 @@ export default function Menumini() {
 
 
     <DraggableCardContainer className="relative flex min-h-screen w-full items-center justify-center overflow-clip bg-[#efe7d8]">
-      <p className="absolute top-1/2 mx-auto max-w-sm -translate-y-3/4 text-center text-2xl font-black text-black/10 md:text-4xl">
-        buy anything you want
-      </p>
+      <Link href={"/menu"} className="absolute top-1/2 mx-auto max-w-sm -translate-y-3/4 text-center text-2xl bg-white border border-zinc-500 font-black text-black md:text-4xl">
+        check out all of our foods
+      </Link>
 
       {items.map((item, index) => {
         const isDark = index % 2 === 1;
